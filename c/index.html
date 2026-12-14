@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cuenta atrás</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="timer" id="timer" role="timer" aria-live="off" hidden>
+    <div><span id="d">--</span><small>días</small></div>
+    <div><span id="h">--</span><small>horas</small></div>
+    <div><span id="m">--</span><small>minutos</small></div>
+    <div><span id="s">--</span><small>segundos</small></div>
+  </div>
+  <p class="done" id="done" hidden>¡Ha llegado el momento!</p>
+  <div class="error" id="error" hidden>
+    <p>Este contador no es válido o el enlace está incompleto.</p>
+    <p><a href="../">Crea uno nuevo</a></p>
+  </div>
+</main>
+<p class="msg" id="msg" hidden><span id="msgmain"></span><small class="sub" id="sub"></small></p>
+<script src="snow.js"></script>
+<script src="view.js"></script>
+</body>
+</html>

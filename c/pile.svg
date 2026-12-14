@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="204" height="70" viewBox="0 0 204 70" preserveAspectRatio="none">
+  <defs>
+    <path id="b" d="M3 42C-1 36 0 27 6 23C4 15 12 9 22 11C26 4 40 1 50 6C58 0 74 0 82 6C90 2 104 3 110 8C118 3 134 2 142 7C150 3 166 5 170 11C182 9 192 15 192 23C198 27 199 36 196 42C192 46 186 44 184 38C182 33 176 31 168 32C164 32 162 42 156 42C150 42 150 33 144 32C128 31 118 33 110 32C106 32 102 38 98 38C93 38 92 32 86 32C70 31 60 33 52 32C48 32 46 44 40 44C34 44 34 33 28 32C20 32 14 34 12 36C10 40 8 44 3 42Z"/>
+    <clipPath id="c"><use href="#b"/></clipPath>
+    <radialGradient id="shade" cx=".5" cy=".1" r=".95">
+      <stop offset=".35" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#8fb0d2" stop-opacity=".45"/>
+    </radialGradient>
+    <!-- borde orgánico + grano fino de nieve (suave, sin aspecto metálico) -->
+    <filter id="s" filterUnits="userSpaceOnUse" x="-10" y="-10" width="224" height="90" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="4" result="n1"/>
+      <feDisplacementMap in="SourceGraphic" in2="n1" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="9" result="n2"/>
+      <feDiffuseLighting in="n2" lighting-color="#ffffff" surfaceScale="1.1" diffuseConstant="1.1" result="lit">
+        <feDistantLight azimuth="235" elevation="58"/>
+      </feDiffuseLighting>
+      <feComponentTransfer in="lit" result="lit2">
+        <feFuncR type="linear" slope="0.28" intercept="0.72"/>
+        <feFuncG type="linear" slope="0.28" intercept="0.72"/>
+        <feFuncB type="linear" slope="0.28" intercept="0.72"/>
+      </feComponentTransfer>
+      <feComposite in="lit2" in2="rough" operator="in" result="tex"/>
+      <feBlend in="rough" in2="tex" mode="multiply"/>
+    </filter>
+  </defs>
+  <g filter="url(#s)">
+    <g transform="translate(2 4) scale(1 1.45)">
+      <!-- sombra azulada de fondo -->
+      <use href="#b" fill="#b4cee6"/>
+      <g clip-path="url(#c)">
+        <!-- volumen blanco: deja franja azul clara abajo y en los bordes -->
+        <use href="#b" fill="#ffffff" transform="translate(0 -4.5)"/>
+        <use href="#b" fill="#f2f8fd" transform="translate(0 -2)" opacity=".7"/>
+        <!-- sombreado suave entre montículos -->
+        <use href="#b" fill="url(#shade)"/>
+      </g>
+    </g>
+  </g>
+</svg>
