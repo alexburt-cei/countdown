@@ -29,14 +29,19 @@ input:focus-visible, button:focus-visible, .drop:focus-visible, a:focus-visible 
 .row { display:flex; gap:10px; flex-wrap:wrap; }
 button, .btn { font:inherit; font-weight:600; padding:11px 16px; border-radius:10px; border:1px solid var(--line); background:var(--field); color:var(--txt); cursor:pointer; text-decoration:none; display:inline-block; }
 button:hover, .btn:hover { background:#f3ecdd; }
-button.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); width:100%; }
-button.primary:hover { background:#2a251e; }
+.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+.primary:hover { background:#2a251e; }
+button.primary { width:100%; }
+.copyrow { display:flex; gap:8px; margin-bottom:12px; }
+.copyrow input { flex:1; min-width:0; }
+.icon-btn { flex:none; width:46px; padding:0; display:grid; place-items:center; }
+.icon-btn svg[hidden] { display:none; }
+a.btn.primary { text-align:center; }
 button:disabled { opacity:.6; cursor:wait; }
 .err { color:var(--err); font-size:.9rem; margin:8px 0 0; min-height:1.2em; }
 .preview { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:12px; border:1px solid var(--line); background:#000; }
 .preview iframe { position:absolute; top:0; left:0; width:1280px; height:720px; border:0; transform-origin:top left; }
 .out { margin-top:18px; }
-.out input { margin-bottom:10px; }
 .note { color:var(--muted); font-size:.85rem; margin:12px 0 0; }
 footer { margin-top:28px; color:var(--muted); font-size:.9rem; }
 footer a { color:#7a5a20; }
@@ -63,6 +68,9 @@ footer a { color:#7a5a20; }
         <input id="texto" type="text" maxlength="120" placeholder="... si no me toca la lotería">
       </div>
       <div class="field">
+        <label class="chk"><input type="checkbox" id="navidad" checked> Aspecto navideño</label>
+      </div>
+      <div class="field">
         <label id="fondoLabel">Imagen de fondo <span style="font-weight:400;color:var(--muted)">(opcional)</span></label>
         <div class="drop" id="drop" tabindex="0" role="button" aria-labelledby="fondoLabel">
           <div id="dropInner">Arrastra una imagen aquí o haz clic para elegirla</div>
@@ -70,9 +78,6 @@ footer a { color:#7a5a20; }
         <input id="file" type="file" accept="image/*" hidden>
         <p class="hint">La imagen no se sube a ningún servidor: se queda en tu navegador y viaja dentro del enlace.</p>
         <button type="button" id="quitar" hidden style="margin-top:8px">Quitar imagen</button>
-      </div>
-      <div class="field">
-        <label class="chk"><input type="checkbox" id="navidad" checked> Aspecto navideño</label>
       </div>
       <button type="submit" class="primary" id="crear">Crear mi contador</button>
       <p class="err" id="err" role="alert"></p>
@@ -84,12 +89,14 @@ footer a { color:#7a5a20; }
         <div class="preview" id="prevBox" style="margin-top:10px"><iframe id="prev" title="Vista previa del contador"></iframe></div>
         <div class="out" id="out" hidden>
           <label for="enlace">Tu enlace</label>
-          <input id="enlace" type="text" readonly>
-          <div class="row">
-            <button type="button" id="copiar">Copiar enlace</button>
-            <a class="btn" id="abrir" href="#" target="_blank" rel="noopener">Abrir</a>
-            <button type="button" id="descargar">Descargar archivo .html</button>
+          <div class="copyrow">
+            <input id="enlace" type="text" readonly>
+            <button type="button" id="copiar" class="icon-btn" aria-label="Copiar enlace" title="Copiar enlace">
+              <svg id="icoCopiar" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+              <svg id="icoOk" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M20 6 9 17l-5-5"/></svg>
+            </button>
           </div>
+          <a class="btn primary" id="abrir" href="#" target="_blank" rel="noopener">Ver resultado</a>
           <p class="note" id="enlaceInfo"></p>
         </div>
       </div>

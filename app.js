@@ -4,8 +4,7 @@
   const MAX_FILE = 15 * 1024 * 1024;          // 15 MB de imagen original
   const MAX_LINK_CHARS = 42000;               // tamaño objetivo de la imagen del enlace (caracteres base64)
 
-  let img = { link: null, full: null, name: "" };   // link = versión pequeña para el enlace; full = versión grande para el .html
-  let last = null;                                  // última configuración creada
+  let img = { link: null, name: "" };               // link = imagen reducida que viaja dentro del enlace
 
   // ---------- Fecha: "2027-01-07T08:00" interpretada en hora de Madrid -> ISO con offset ----------
   function tzOffsetMin(utcMs) {
@@ -66,7 +65,7 @@
       link = encode(im, side, q);
       if (link.length < MAX_LINK_CHARS) break;
     }
-    return { link, full: encode(im, 1920, 0.8), name: file.name };
+    return { link, name: file.name };
   }
 
   // ---------- UI de la imagen ----------
@@ -96,7 +95,7 @@
   ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
   ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
   drop.addEventListener("drop", (e) => { const f = e.dataTransfer.files[0]; if (f) setFile(f); });
-  $("quitar").addEventListener("click", () => { img = { link: null, full: null, name: "" }; file.value = ""; renderDrop(); refreshPreview(); });
+  $("quitar").addEventListener("click", () => { img = { link: null, name: "" }; file.value = ""; renderDrop(); refreshPreview(); });
 
   // ---------- Configuración ----------
   function readForm() {
@@ -145,13 +144,12 @@
     if (!f.n) { $("err").textContent = "Escribe tu nombre."; $("nombre").focus(); return; }
     if (!madridISO(f.local)) { $("err").textContent = "Elige la fecha de regreso."; $("fecha").focus(); return; }
     if (Date.parse(madridISO(f.local)) <= Date.now()) { $("err").textContent = "La fecha tiene que ser futura."; $("fecha").focus(); return; }
-    last = { f, linkCfg: makeCfg(f, img.link), fullCfg: makeCfg(f, img.full) };
-    const url = linkFor(last.linkCfg);
+    const url = linkFor(makeCfg(f, img.link));
     $("enlace").value = url;
     $("abrir").href = url;
     $("enlaceInfo").textContent = img.link
-      ? "El enlace incluye tu imagen (" + Math.round(url.length / 1000) + " mil caracteres). Si algún chat lo corta, comparte el archivo .html."
-      : "Enlace corto, sin imagen propia.";
+      ? "El enlace incluye tu imagen (" + Math.round(url.length / 1000) + " mil caracteres); algún chat puede cortarlo."
+      : "";
     $("out").hidden = false;
     $("out").scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
@@ -160,43 +158,10 @@
     const el = $("enlace");
     try { await navigator.clipboard.writeText(el.value); }
     catch (e) { el.select(); document.execCommand("copy"); }
-    $("copiar").textContent = "¡Copiado!";
-    setTimeout(() => ($("copiar").textContent = "Copiar enlace"), 1800);
-  });
-
-  // ---------- Descargar archivo .html autónomo ----------
-  const text = (p) => fetch(p).then((r) => { if (!r.ok) throw new Error(p); return r.text(); });
-  const blobToDataURL = (b) => new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(b); });
-  $("descargar").addEventListener("click", async () => {
-    if (!last) return;
-    const btn = $("descargar"), old = btn.textContent;
-    btn.disabled = true; btn.textContent = "Preparando…";
-    try {
-      const [html, css, snow, view, pile] = await Promise.all(["c/index.html", "c/style.css", "c/snow.js", "c/view.js", "c/pile.svg"].map(text));
-      let style = css.replace(/url\("pile\.svg"\)/g, () => 'url("data:image/svg+xml,' + encodeURIComponent(pile) + '")');
-      if (last.fullCfg.i) {
-        style = style.replace(/url\("bg\.jpg"\)/g, "none").replace(/url\("bg-movil\.jpg"\)/g, "none");
-      } else {
-        const [big, small] = await Promise.all(["c/bg.jpg", "c/bg-movil.jpg"].map((p) => fetch(p).then((r) => r.blob()).then(blobToDataURL)));
-        style = style.replace(/url\("bg\.jpg"\)/g, () => 'url("' + big + '")').replace(/url\("bg-movil\.jpg"\)/g, () => 'url("' + small + '")');
-      }
-      const cfgJs = "window.COUNTDOWN_CFG=" + JSON.stringify(last.fullCfg).replace(/</g, "\\u003c") + ";";
-      const out = html
-        .replace('<link rel="stylesheet" href="style.css">', () => "<style>" + style + "</style>")
-        .replace('<script src="snow.js"></script>', () => "<script>" + snow + "</script>")
-        .replace('<script src="view.js"></script>', () => "<script>" + cfgJs + "</script><script>" + view + "</script>")
-        .replace('<a href="../">Crea uno nuevo</a>', () => "");
-      const slug = (last.f.n.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")) || "contador";
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([out], { type: "text/html" }));
-      a.download = "vacaciones-" + slug + ".html";
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    } catch (e) {
-      $("err").textContent = "No se pudo preparar el archivo (" + e.message + ").";
-    } finally {
-      btn.disabled = false; btn.textContent = old;
-    }
+    // Feedback sin texto: el icono pasa a un check durante un momento
+    $("icoCopiar").hidden = true; $("icoOk").hidden = false;
+    $("copiar").title = "¡Copiado!";
+    setTimeout(() => { $("icoCopiar").hidden = false; $("icoOk").hidden = true; $("copiar").title = "Copiar enlace"; }, 1800);
   });
 
   renderDrop();
