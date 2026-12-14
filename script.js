@@ -1,5 +1,5 @@
-// 14/12/2026 08:00 hora de Madrid (CET, UTC+1 en diciembre)
-const TARGET = new Date("2026-12-14T08:00:00+01:00").getTime();
+// 28/12/2026 08:00 hora de Madrid (CET, UTC+1 en diciembre)
+const TARGET = new Date("2026-12-28T08:00:00+01:00").getTime();
 const $ = (id) => document.getElementById(id);
 const pad = (n) => String(n).padStart(2, "0");
 
