@@ -19,4 +19,5 @@ main { text-align:center; padding:24px 16px; width:100%; max-width:1180px; posit
   font-size:clamp(3rem, 11vw, 8rem); line-height:1; color:var(--num); font-variant-numeric:tabular-nums; }
 .timer small { color:var(--muted); text-transform:uppercase; letter-spacing:.05em; font-size:clamp(.55rem,1.6vw,.9rem); }
 .msg { position:fixed; left:0; right:0; bottom:clamp(24px,6vh,64px); margin:0; padding:0 16px; z-index:2; font-size:clamp(1.25rem,3.5vw,2rem); color:var(--msg); text-shadow:0 2px 10px rgba(0,0,0,.6); }
+.msg .sub { display:block; margin-top:.35rem; font-size:.65rem; letter-spacing:.04em; opacity:.85; }
 .done { margin:1rem 0 0; font-size:2rem; font-weight:700; color:var(--msg); text-shadow:0 2px 10px rgba(0,0,0,.6); }
