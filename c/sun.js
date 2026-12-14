@@ -36,7 +36,7 @@ window.startSun = function () {
     beams = Array.from({ length: n }, (_, i) => ({
       x: W * (0.28 + 0.8 * (i + rand(-0.3, 0.3)) / n),            // punto de entrada en el borde superior
       ang: (112 + rand(-10, 10)) * Math.PI / 180,                 // dirección general: abajo-izquierda
-      w: rand(50, 150), a: rand(0.05, 0.11),
+      w: rand(60, 170), a: rand(0.17, 0.30),
       sw: rand(0.18, 0.5), sa: rand(0.02, 0.05), sp: rand(0, 6.28),    // balanceo del ángulo
       dx: rand(10, 40), fd: rand(0.1, 0.3), pd: rand(0, 6.28),         // deriva lateral
       fw: rand(0.2, 0.6), pw: rand(0, 6.28),                           // respiración del ancho
@@ -60,7 +60,7 @@ window.startSun = function () {
 
     // Brillo suave en la esquina de la luz
     const g = ctx.createRadialGradient(W * 1.02, -H * 0.1, 0, W * 1.02, -H * 0.1, Math.max(W, H) * 0.55);
-    g.addColorStop(0, "rgba(255,240,190,.20)"); g.addColorStop(1, "rgba(255,240,190,0)");
+    g.addColorStop(0, "rgba(255,240,190,.30)"); g.addColorStop(1, "rgba(255,240,190,0)");
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
     // Haces de luz
@@ -86,8 +86,8 @@ window.startSun = function () {
                 + Math.sin(x * 0.004 + t * 0.2 + l.p1) * 28;
         x === -20 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
       }
-      ctx.strokeStyle = "rgba(255,248,215,.014)"; ctx.lineWidth = 12; ctx.stroke();
-      ctx.strokeStyle = "rgba(255,250,225,.045)"; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.strokeStyle = "rgba(255,248,215,.025)"; ctx.lineWidth = 12; ctx.stroke();
+      ctx.strokeStyle = "rgba(255,250,225,.075)"; ctx.lineWidth = 1.7; ctx.stroke();
     }
     ctx.globalCompositeOperation = "source-over";
     if (!reduce) requestAnimationFrame(frame);
