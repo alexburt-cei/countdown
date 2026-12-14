@@ -67,11 +67,7 @@
     if (window.startSnow) window.startSnow();
   } else if (!cfg.x && esVerano) {
     document.body.classList.add("verano");
-    const sol = document.createElement("div");
-    sol.className = "sol";
-    sol.setAttribute("aria-hidden", "true");
-    sol.innerHTML = '<i class="rays"></i><i class="glow"></i>';
-    document.body.appendChild(sol);
+    if (window.startSun) window.startSun();
   }
 
   // Cuenta atrás
