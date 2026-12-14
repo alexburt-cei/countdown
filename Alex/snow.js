@@ -48,7 +48,7 @@
     W = innerWidth; H = innerHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.max(70, Math.min(170, Math.round((W * H) / 9000)));
+    const n = Math.max(130, Math.min(320, Math.round((W * H) / 4500)));
     flakes = Array.from({ length: n }, () => make(true));
   }
   addEventListener("resize", resize);
