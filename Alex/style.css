@@ -1,12 +1,23 @@
-:root { --bg:#e5e7eb; --card:#ffffff; --num:#4b5563; --muted:#6b7280; }
+:root { --card:rgba(255,255,255,.72); --num:#374151; --muted:#4b5563; --msg:#fff; }
 * { box-sizing: border-box; }
-body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--num);
+body { margin:0; min-height:100vh; display:grid; place-items:center; color:var(--num);
+  background:linear-gradient(rgba(0,0,0,.28), rgba(0,0,0,.28)), url("bg.jpg") 30% center / cover no-repeat fixed #0e2a35;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-main { text-align:center; padding:24px 16px; width:100%; max-width:1180px; }
+@media (max-width:700px) {
+  body { background:linear-gradient(rgba(0,0,0,.28), rgba(0,0,0,.28)), url("bg-movil.jpg") 25% center / cover no-repeat fixed #0e2a35; }
+}
+main { text-align:center; padding:24px 16px; width:100%; max-width:1180px; position:relative; z-index:2; }
 .timer { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(8px,1.5vw,16px); }
-.timer div { background:var(--card); border-radius:20px; padding:clamp(14px,2.5vw,28px) 4px clamp(12px,2vw,22px); box-shadow:0 4px 18px rgba(0,0,0,.08); }
+.timer div { background:var(--card); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+  border:1px solid rgba(255,255,255,.55); border-radius:20px;
+  padding:clamp(14px,2.5vw,28px) 4px clamp(12px,2vw,22px); box-shadow:0 6px 24px rgba(0,0,0,.25); }
 .timer span { display:block; font-family:"Barlow Condensed", "Arial Narrow", sans-serif; font-weight:600;
   font-size:clamp(3.5rem, 13vw, 10rem); line-height:1; color:var(--num); font-variant-numeric:tabular-nums; }
 .timer small { color:var(--muted); text-transform:uppercase; letter-spacing:.05em; font-size:clamp(.55rem,1.6vw,.9rem); }
-.msg { margin:3rem 0 0; font-size:clamp(1.25rem,3.5vw,2rem); }
-.done { margin:1rem 0 0; font-size:2rem; font-weight:700; }
+.msg { margin:3rem 0 0; font-size:clamp(1.25rem,3.5vw,2rem); color:var(--msg); text-shadow:0 2px 10px rgba(0,0,0,.6); }
+.done { margin:1rem 0 0; font-size:2rem; font-weight:700; color:var(--msg); text-shadow:0 2px 10px rgba(0,0,0,.6); }
+/* Nieve */
+.snow { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:5; }
+.flake { position:absolute; top:-10px; background:#fff; border-radius:50%; box-shadow:0 0 4px rgba(90,120,170,.6); animation:fall linear infinite; }
+@keyframes fall { to { transform:translate(var(--dx), 105vh); } }
+@media (prefers-reduced-motion: reduce) { .flake { animation:none; } }
