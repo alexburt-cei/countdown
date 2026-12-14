@@ -170,6 +170,14 @@
     setTimeout(() => { $("icoCopiar").hidden = false; $("icoOk").hidden = true; $("copiar").title = "Copiar enlace"; }, 1800);
   });
 
+  // El checkbox cambia de nombre según la época del año: del 1 de junio al 15 de septiembre es "Aspecto veraniego";
+  // el resto del año, "Aspecto navideño". Desmarcado quita el efecto de temporada (nieve o rayos de sol).
+  (function () {
+    const hoy = new Date(), mm = hoy.getMonth() + 1, dd = hoy.getDate();
+    const verano = (mm >= 6 && mm <= 8) || (mm === 9 && dd <= 15);
+    $("aspectoTxt").textContent = verano ? "Aspecto veraniego" : "Aspecto navideño";
+  })();
+
   renderDrop();
   refreshPreview();
 })();

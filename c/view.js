@@ -56,11 +56,22 @@
     document.body.style.backgroundPosition = "center";
   }
 
-  // Navidad: del 1 de diciembre al 15 de enero => nieve (la que cae y la acumulada) salvo que se haya desmarcado "Aspecto navideño" (cfg.x)
+  // Aspecto de temporada (según la fecha de quien mira el contador), salvo que se haya desmarcado el checkbox (cfg.x):
+  //  - Navidad, del 1 de diciembre al 15 de enero: nieve que cae + nieve acumulada en las tarjetas
+  //  - Verano, del 1 de junio al 15 de septiembre: rayos de sol + brillo cálido en las tarjetas
   const hoy = new Date(), mm = hoy.getMonth() + 1, dd = hoy.getDate();
-  if (!cfg.x && (mm === 12 || (mm === 1 && dd <= 15))) {
+  const esNavidad = mm === 12 || (mm === 1 && dd <= 15);
+  const esVerano = (mm >= 6 && mm <= 8) || (mm === 9 && dd <= 15);
+  if (!cfg.x && esNavidad) {
     document.body.classList.add("navidad");
     if (window.startSnow) window.startSnow();
+  } else if (!cfg.x && esVerano) {
+    document.body.classList.add("verano");
+    const sol = document.createElement("div");
+    sol.className = "sol";
+    sol.setAttribute("aria-hidden", "true");
+    sol.innerHTML = '<i class="rays"></i><i class="glow"></i>';
+    document.body.appendChild(sol);
   }
 
   // Cuenta atrás
