@@ -18,7 +18,8 @@ window.startSun = function () {
     c.width = L; c.height = Wd;
     const g = c.getContext("2d");
     const v = g.createLinearGradient(0, 0, 0, Wd);
-    [[0, 0], [0.22, 0.25], [0.5, 1], [0.78, 0.25], [1, 0]].forEach(([o, a]) => v.addColorStop(o, "rgba(255,244,205," + a + ")"));
+    // Perfil casi gaussiano: bordes muy difuminados, sin canto
+    for (let i = 0; i <= 16; i++) { const o = i / 16, a = Math.pow(Math.sin(o * Math.PI), 2.4); v.addColorStop(o, "rgba(255,244,205," + a.toFixed(3) + ")"); }
     g.fillStyle = v; g.fillRect(0, 0, L, Wd);
     g.globalCompositeOperation = "destination-in";
     const h = g.createLinearGradient(0, 0, L, 0);
@@ -32,11 +33,11 @@ window.startSun = function () {
   function build() {
     W = innerWidth; H = innerHeight;
     canvas.width = Math.max(1, Math.round(W * K)); canvas.height = Math.max(1, Math.round(H * K));
-    const n = Math.max(7, Math.min(12, Math.round(W / 130)));
+    const n = Math.max(12, Math.min(24, Math.round(W / 62)));
     beams = Array.from({ length: n }, (_, i) => ({
-      x: W * (0.28 + 0.8 * (i + rand(-0.3, 0.3)) / n),            // punto de entrada en el borde superior
-      ang: (112 + rand(-10, 10)) * Math.PI / 180,                 // dirección general: abajo-izquierda
-      w: rand(60, 170), a: rand(0.17, 0.30),
+      x: W * (0.05 + 1.05 * (i + rand(-0.4, 0.4)) / n),           // punto de entrada en el borde superior
+      ang: (112 + rand(-12, 12)) * Math.PI / 180,                 // dirección general: abajo-izquierda
+      w: rand(130, 360), a: rand(0.10, 0.19),
       sw: rand(0.18, 0.5), sa: rand(0.02, 0.05), sp: rand(0, 6.28),    // balanceo del ángulo
       dx: rand(10, 40), fd: rand(0.1, 0.3), pd: rand(0, 6.28),         // deriva lateral
       fw: rand(0.2, 0.6), pw: rand(0, 6.28),                           // respiración del ancho
