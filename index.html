@@ -67,9 +67,6 @@ footer a { color:#7a5a20; }
         <input id="texto" type="text" maxlength="120" placeholder="... si no me toca la lotería">
       </div>
       <div class="field">
-        <label class="chk"><input type="checkbox" id="navidad" checked> Aspecto navideño</label>
-      </div>
-      <div class="field">
         <label id="fondoLabel">Imagen de fondo <span style="font-weight:400;color:var(--muted)">(opcional)</span></label>
         <div class="drop" id="drop" tabindex="0" role="button" aria-labelledby="fondoLabel">
           <div id="dropInner">Arrastra una imagen aquí o haz clic para elegirla</div>
@@ -84,6 +81,7 @@ footer a { color:#7a5a20; }
 
     <section>
       <div class="panel">
+        <label class="chk" style="margin-bottom:16px"><input type="checkbox" id="navidad" checked> Aspecto navideño</label>
         <strong>Vista previa</strong>
         <div class="preview" id="prevBox" style="margin-top:10px"><iframe id="prev" title="Vista previa del contador"></iframe></div>
         <div class="out" id="out" hidden>
