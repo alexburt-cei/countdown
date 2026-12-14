@@ -100,10 +100,11 @@
 
   // ---------- Configuración ----------
   function readForm() {
-    return { n: $("nombre").value.trim(), local: $("fecha").value, t: $("texto").value.trim() };
+    return { n: $("nombre").value.trim(), local: $("fecha").value, t: $("texto").value.trim(), navidad: $("navidad").checked };
   }
   function makeCfg(f, image) {
     const cfg = { n: f.n, d: madridISO(f.local), t: f.t };
+    if (f.navidad === false) cfg.x = 1;            // x = sin aspecto navideño (ni nieve que cae ni acumulada)
     if (image) cfg.i = image;
     return cfg;
   }
@@ -129,11 +130,12 @@
         const d = new Date(Date.now() + 14 * 864e5);
         local = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") + "T08:00";
       }
-      const cfg = makeCfg({ n: f.n || "Tu nombre", local, t: f.t || "Aquí va tu texto" }, img.link);
+      const cfg = makeCfg({ n: f.n || "Tu nombre", local, t: f.t || "Aquí va tu texto", navidad: f.navidad }, img.link);
       prev.src = linkFor(cfg);
     }, 350);
   }
   ["nombre", "fecha", "texto"].forEach((id) => $(id).addEventListener("input", refreshPreview));
+  $("navidad").addEventListener("change", refreshPreview);
 
   // ---------- Crear ----------
   $("form").addEventListener("submit", (e) => {

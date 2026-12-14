@@ -56,9 +56,9 @@
     document.body.style.backgroundPosition = "center";
   }
 
-  // Navidad: del 1 de diciembre al 15 de enero => capa de nieve para todos
+  // Navidad: del 1 de diciembre al 15 de enero => nieve (la que cae y la acumulada) salvo que se haya desmarcado "Aspecto navideño" (cfg.x)
   const hoy = new Date(), mm = hoy.getMonth() + 1, dd = hoy.getDate();
-  if (mm === 12 || (mm === 1 && dd <= 15)) {
+  if (!cfg.x && (mm === 12 || (mm === 1 && dd <= 15))) {
     document.body.classList.add("navidad");
     if (window.startSnow) window.startSnow();
   }
