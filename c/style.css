@@ -32,11 +32,18 @@ main { text-align:center; padding:24px 16px; width:100%; max-width:1180px; posit
 .error a { color:#7dd3fc; }
 
 /* ---- Aspecto veraniego (1 jun - 15 sep): la activa view.js con la clase .verano ---- */
-/* Fondo por defecto en verano (cielo de tarde); si la persona sube su imagen, view.js la pone encima inline */
-body.verano { background-color:#2d9bd6; background-image:linear-gradient(180deg, #0f5ea8 0%, #2d9bd6 52%, #f5b45a 100%);
+/* Fondo por defecto en verano (playa); si la persona sube su imagen, view.js la pone encima inline.
+   El degradado oscuro, más fuerte abajo, mantiene legible el texto blanco sobre la arena clara */
+body.verano { background-color:#5b8fb3;
+  background-image:linear-gradient(180deg, rgba(0,0,0,.04) 0%, rgba(0,0,0,.12) 55%, rgba(0,0,0,.46) 100%), url("bg-verano.jpg");
   background-size:cover; background-position:center; background-repeat:no-repeat; background-attachment:fixed; }
+@media (max-width:700px) {
+  body.verano { background-image:linear-gradient(180deg, rgba(0,0,0,.04) 0%, rgba(0,0,0,.12) 55%, rgba(0,0,0,.46) 100%), url("bg-verano-movil.jpg"); }
+}
 /* Brillo cálido en el borde superior de cada tarjeta (equivale a la nieve acumulada) */
-.verano .timer div { border-color:rgba(255,226,160,.4); }
+/* En verano las tarjetas son blancas semitransparentes con texto gris oscuro */
+body.verano { --card:rgba(255,255,255,.58); --num:#374151; --muted:#4b5563; }
+.verano .timer div { border-color:rgba(255,255,255,.75); box-shadow:0 6px 24px rgba(0,0,0,.18); }
 .verano .timer div::before { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
-  background:radial-gradient(ellipse 90% 70px at 85% 0, rgba(255,226,150,.5), transparent 70%);
-  box-shadow:inset 0 1.5px 0 rgba(255,236,180,.8), inset 0 0 18px rgba(255,214,120,.12); }
+  background:radial-gradient(ellipse 90% 70px at 85% 0, rgba(255,236,170,.45), transparent 70%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9), inset 0 0 18px rgba(255,236,170,.18); }
