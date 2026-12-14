@@ -120,7 +120,9 @@
   function fit() { prev.style.transform = "scale(" + (box.clientWidth / 1280) + ")"; }
   new ResizeObserver(fit).observe(box); fit();
   let timer;
+  let created = false;                    // la vista previa no se muestra hasta pulsar "Crear mi contador"
   function refreshPreview() {
+    if (!created) return;
     clearTimeout(timer);
     timer = setTimeout(() => {
       const f = readForm();
@@ -145,6 +147,10 @@
     if (!madridISO(f.local)) { $("err").textContent = "Elige la fecha de regreso."; $("fecha").focus(); return; }
     if (Date.parse(madridISO(f.local)) <= Date.now()) { $("err").textContent = "La fecha tiene que ser futura."; $("fecha").focus(); return; }
     const url = linkFor(makeCfg(f, img.link));
+    created = true;
+    $("prevWrap").hidden = false;
+    fit();
+    prev.src = url;                       // primera vista previa inmediata; después se actualiza al editar
     $("enlace").value = url;
     $("abrir").href = url;
     $("enlaceInfo").textContent = img.link

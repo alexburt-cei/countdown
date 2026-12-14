@@ -82,8 +82,10 @@ footer a { color:#7a5a20; }
     <section>
       <div class="panel">
         <label class="chk" style="margin-bottom:16px"><input type="checkbox" id="navidad" checked> Aspecto navideño</label>
-        <strong>Vista previa</strong>
-        <div class="preview" id="prevBox" style="margin-top:10px"><iframe id="prev" title="Vista previa del contador"></iframe></div>
+        <div id="prevWrap" hidden>
+          <strong>Vista previa</strong>
+          <div class="preview" id="prevBox" style="margin-top:10px"><iframe id="prev" title="Vista previa del contador"></iframe></div>
+        </div>
         <div class="out" id="out" hidden>
           <label for="enlace">Tu enlace</label>
           <div class="copyrow">
